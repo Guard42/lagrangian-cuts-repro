@@ -1,0 +1,8 @@
+scratch/
+results/raw/
+build/
+.lake/
+__pycache__/
+*.obj
+*.dll
+*.exe

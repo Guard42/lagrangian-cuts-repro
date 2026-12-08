@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lean-formal:
+    if: ${{ hashFiles('lean/lakefile.toml') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: true
+      - name: Forbidden token gate
+        working-directory: lean
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          forbidden = r"\b(sorry|admit|native_decide)\b|(?m:^\s*(?:(?:private|unsafe)\s+)*axiom\s+)"
+          bad = [str(p) for p in Path(".").rglob("*.lean")
+                 if re.search(forbidden, p.read_text(encoding="utf-8"))]
+          if bad:
+              raise SystemExit("forbidden source token: " + ", ".join(bad))
+          PY
+      - name: Axiom audit
+        working-directory: lean
+        run: |
+          lake env lean AxiomsAudit.lean > audit.txt
+          cat audit.txt
+          python3 - <<'PY'
+          import re, sys
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          bad = []
+          for line in open("audit.txt", encoding="utf-8"):
+              m = re.search(r"'[^']+' depends on axioms: \[([^]]+)\]", line)
+              if m:
+                  axioms = {a.strip() for a in m.group(1).split(",")}
+                  if not axioms <= allowed:
+                      bad.append(line.strip())
+          if bad:
+              print("\n".join(bad)); sys.exit(1)
+          PY

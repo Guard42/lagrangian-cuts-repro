@@ -1,0 +1,42 @@
+MIT License
+
+Copyright (c) 2026 Guard42 / lagrangian-cuts-repro contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------
+
+Third-party assets notice:
+
+1. The benchmark instances under `external/SIP_LAG/Instances/` (fetched by
+   `scripts/fetch_instances.*`) originate from the authors' repository
+   https://github.com/rchen234/SIP_LAG (Chen & Luedtke). That repository
+   carries no license file; the instances are redistributed by the authors
+   themselves and remain the property of their original sources
+   (Ntaimo & Sen 2005 for SSLP; Pan & Morton 2008 for SNIP). We do not claim
+   any rights over them and do not redistribute them in this repository.
+
+2. `lean/LagcutRepro/LP/` contains a port of formalization material
+   originally developed in a separate ADMM formalization project
+   (AdmmProof, Farkas/FarkasKKT/FarkasKKT2); provenance headers are included
+   in each file.
+
+3. The reproduced paper: Rui Chen, James Luedtke. "On Generating Lagrangian
+   Cuts for Two-Stage Stochastic Integer Programs." INFORMS Journal on
+   Computing, 2022. All rights of the original paper remain with INFORMS.
