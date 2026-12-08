@@ -7,7 +7,6 @@ on:
 
 jobs:
   lean-formal:
-    if: ${{ hashFiles('lean/lakefile.toml') != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
