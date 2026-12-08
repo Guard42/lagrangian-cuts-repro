@@ -1,0 +1,98 @@
+{
+ "table2_S50_lbc": {
+  "n": 12,
+  "solved": 12,
+  "avg_soln_time": 1016.8560533333333,
+  "avg_gap_pct": 0.0,
+  "avg_bnc_time": 72.36597,
+  "avg_nodes": 219.16666666666666
+ },
+ "table2_S50_bbc": {
+  "n": 12,
+  "solved": 0,
+  "avg_soln_time": null,
+  "avg_gap_pct": 42.92478416666667,
+  "avg_bnc_time": null,
+  "avg_nodes": null
+ },
+ "table2_S200_lbc": {
+  "n": 12,
+  "solved": 11,
+  "avg_soln_time": 3014.8346645454544,
+  "avg_gap_pct": 6.9644,
+  "avg_bnc_time": 182.11375545454544,
+  "avg_nodes": 296.3636363636364
+ },
+ "table2_S200_bbc": {
+  "n": 12,
+  "solved": 0,
+  "avg_soln_time": null,
+  "avg_gap_pct": 56.90025583333333,
+  "avg_bnc_time": null,
+  "avg_nodes": null
+ },
+ "table3_S50_lbc": {
+  "n": 12,
+  "solved": 9,
+  "avg_soln_time": 2064.2707555555553,
+  "avg_gap_pct": 2.9531216666666666,
+  "avg_bnc_time": 496.6173111111111,
+  "avg_nodes": 1358.7777777777778
+ },
+ "table3_S50_bbc": {
+  "n": 12,
+  "solved": 0,
+  "avg_soln_time": null,
+  "avg_gap_pct": 37.27629433333333,
+  "avg_bnc_time": null,
+  "avg_nodes": null
+ },
+ "table3_S200_lbc": {
+  "n": 12,
+  "solved": 3,
+  "avg_soln_time": 4040.8437,
+  "avg_gap_pct": 0.9270841111111111,
+  "avg_bnc_time": 431.3070333333334,
+  "avg_nodes": 374
+ },
+ "table3_S200_bbc": {
+  "n": 12,
+  "solved": 0,
+  "avg_soln_time": null,
+  "avg_gap_pct": 17.3352675,
+  "avg_bnc_time": null,
+  "avg_nodes": null
+ },
+ "table4_lbc": {
+  "n": 20,
+  "solved": 20,
+  "avg_soln_time": 3173.0965754999997,
+  "avg_gap_pct": 0.0,
+  "avg_bnc_time": 100.0305755,
+  "avg_nodes": 446.85
+ },
+ "table4_bbc": {
+  "n": 20,
+  "solved": 20,
+  "avg_soln_time": 165.6589585,
+  "avg_gap_pct": 0.0,
+  "avg_bnc_time": 158.2358345,
+  "avg_nodes": 1314.85
+ },
+ "table5_lbc": {
+  "n": 20,
+  "solved": 20,
+  "avg_soln_time": 2090.5324035,
+  "avg_gap_pct": 0.0,
+  "avg_bnc_time": 148.5179035,
+  "avg_nodes": 1171.4
+ },
+ "table5_bbc": {
+  "n": 20,
+  "solved": 6,
+  "avg_soln_time": 1152.1495850000001,
+  "avg_gap_pct": 3.2733617857142856,
+  "avg_bnc_time": 1147.6705,
+  "avg_nodes": 234043.16666666666
+ }
+}

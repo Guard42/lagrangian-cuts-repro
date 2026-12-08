@@ -1,0 +1,17 @@
+{
+ "sslp1_50_40_50": {
+  "family": "sslp",
+  "objval": -286.7999909297,
+  "time": 748.908
+ },
+ "sslp1_50_40_50_var": {
+  "family": "sslpv",
+  "objval": -355.98,
+  "time": 1939.92
+ },
+ "instance0_30_3": {
+  "family": "snip",
+  "objval": 0.216429,
+  "time": 6038.16
+ }
+}
