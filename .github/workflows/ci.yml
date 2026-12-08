@@ -22,7 +22,8 @@ jobs:
           import re
           forbidden = r"\b(sorry|admit|native_decide)\b|(?m:^\s*(?:(?:private|unsafe)\s+)*axiom\s+)"
           bad = [str(p) for p in Path(".").rglob("*.lean")
-                 if re.search(forbidden, p.read_text(encoding="utf-8"))]
+                 if ".lake" not in p.parts
+                 and re.search(forbidden, p.read_text(encoding="utf-8"))]
           if bad:
               raise SystemExit("forbidden source token: " + ", ".join(bad))
           PY
