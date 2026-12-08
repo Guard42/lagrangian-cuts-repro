@@ -11,11 +11,12 @@ panel titles, axes and legends follow the paper:
     fig4.png  Fig 4  (2x2)  SSLP K-tradeoff: Rstr1/Rstr2 (top), RstrMIP
                             (bottom), delta = 50%
     fig5.png  Fig 5  (2x2)  SNIP K-tradeoff, same layout
-    fig6.png  Fig 6  (2x3)  six methods; rows gamma 0.75/0.95, columns
-                            SSLP/SSLPV/SNIP
+    fig6.png  Fig 6  (3x2)  six methods; rows SSLP/SSLPV/SNIP, columns
+                            gamma 0.75/0.95
     fig7.png  Fig 7  (1x1)  SNIP instance0_50_3, Exact delta sweep
-    fig8-11   Appendix   (1x3) Rstr1/Rstr1/Rstr2/RstrMIP single-instance
-                            curves over SSLP/SSLPV/SNIP
+    fig8-11   Appendix   (2+1) Rstr1/Rstr1/Rstr2/RstrMIP single-instance
+                            curves over SSLP (top-left), SSLPV (top-right),
+                            SNIP (bottom-center)
 
 Module usage:
     python -I analysis/make_figs.py all        # figures + table1
@@ -156,6 +157,7 @@ def finish_panel(ax, gamma):
     ax.set_title(f">={gamma*100:.1f}% Gap Closed", fontsize=9)
     ax.set_xlabel("Solution Time [min]")
     ax.set_ylabel("Fraction")
+    ax.set_ylim(-0.05, 1.05)
     ax.legend(fontsize=6)
 
 
@@ -289,13 +291,13 @@ SIX_METHODS = (("StrBen", "strben_d0.5"), ("BDD", "bdd3_d0.5"),
 
 
 def fig6(optima):
-    """Fig 6: six methods, delta=50% K=20; rows gamma 0.75/0.95, columns
-    SSLP/SSLPV/SNIP."""
+    """Fig 6: six methods, delta=50% K=20; rows SSLP/SSLPV/SNIP, columns
+    gamma 0.75/0.95 (matching the paper's 3x2 panel layout)."""
     fams = (("SSLP", "sslp", SSLP_INSTANCES), ("SSLPV", "sslpv", SSLPV_INSTANCES),
             ("SNIP", "snip", SNIP_INSTANCES))
-    fig, axes = plt.subplots(2, 3, figsize=(15, 8))
-    for row, gamma in ((0, 0.75), (1, 0.95)):
-        for col, (_, fam, insts) in enumerate(fams):
+    fig, axes = plt.subplots(3, 2, figsize=(10.5, 11.8))
+    for row, (_, fam, insts) in enumerate(fams):
+        for col, gamma in ((0, 0.75), (1, 0.95)):
             ax = axes[row][col]
             for label, pref in SIX_METHODS:
                 times = []
@@ -334,7 +336,7 @@ def fig_appendix():
 
     def draw_panel(ax, fam, inst, entries):
         z = optima[inst]["bnc"]["objval"]
-        drew_lp = False
+        lp_val = None
         t_max = 60.0
         for label, tail in entries:
             p = fpath(fam, inst, tail)
@@ -352,9 +354,10 @@ def fig_appendix():
             else:
                 ax.step(ts, ys, where="post", label=label)
             t_max = max(t_max, ts[-1])
-            if not drew_lp:
-                ax.axhline(rec["lp_bound"], ls="--", lw=0.8, color="red", label="LP Bound")
-                drew_lp = True
+            if lp_val is None:
+                lp_val = rec["lp_bound"]
+        if lp_val is not None:
+            ax.axhline(lp_val, ls="--", lw=0.8, color="red", label="LP Bound")
         ax.axhline(z, ls=":", lw=0.8, color="goldenrod", label="Optimal Value")
         ax.set_xlim(0, t_max * 1.03)
         ax.set_xlabel("Solution Time [min]")
@@ -363,10 +366,14 @@ def fig_appendix():
         ax.legend(fontsize=6)
 
     def fig_row(num, entries_fam):
-        fig, axes = plt.subplots(1, 3, figsize=(15, 4.2))
-        draw_panel(axes[0], "sslp", "sslp1_20_100_200", entries_fam("sslp"))
-        draw_panel(axes[1], "sslpv", "sslp1_20_100_200_var", entries_fam("sslpv"))
-        draw_panel(axes[2], "snip", "instance0_50_3", entries_fam("snip"))
+        fig = plt.figure(figsize=(10.5, 7.8))
+        gs = fig.add_gridspec(2, 4)
+        ax0 = fig.add_subplot(gs[0, 0:2])
+        ax1 = fig.add_subplot(gs[0, 2:4])
+        ax2 = fig.add_subplot(gs[1, 1:3])
+        draw_panel(ax0, "sslp", "sslp1_20_100_200", entries_fam("sslp"))
+        draw_panel(ax1, "sslpv", "sslp1_20_100_200_var", entries_fam("sslpv"))
+        draw_panel(ax2, "snip", "instance0_50_3", entries_fam("snip"))
         fig.tight_layout()
         save(fig, f"fig{num}.png")
 
